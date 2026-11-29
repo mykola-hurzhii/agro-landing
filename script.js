@@ -1,5 +1,5 @@
 // Адреса бекенду Django CRM
-const DJANGO_API_URL = "http://127.0.0.1:8000/api/new-lead/";
+const DJANGO_API_URL = "https://mykolahurzhii.pythonanywhere.com/api/new-lead/";
 
 const PRODUCTS = {
     sunflower: {
