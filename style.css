@@ -1,0 +1,350 @@
+:root {
+    --green-dark: #143d29;
+    --green-main: #1f5c3e;
+    --gold: #e09f24;
+    --gold-hover: #c98a16;
+    --bg-light: #f4f7f5;
+    --text-dark: #1e2923;
+    --text-muted: #5a6b61;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+.header {
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.nav a:hover {
+    color: var(--green-main);
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--green-main);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+.btn-gold:hover {
+    background: var(--gold-hover);
+}
+
+.btn-outline {
+    border: 2px solid var(--green-main);
+    color: var(--green-main);
+    padding: 8px 16px;
+}
+
+.btn-outline:hover {
+    background: var(--green-main);
+    color: var(--white);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #236343 100%);
+    color: var(--white);
+    padding: 80px 0;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Секції та калькулятор */
+.section {
+    padding: 70px 0;
+}
+
+.bg-light {
+    background: var(--bg-light);
+}
+
+.section-title {
+    font-size: 2rem;
+    color: var(--green-dark);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.calc-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e3ebe6;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccd6d0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.calc-result {
+    background: var(--bg-light);
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #dce5df;
+}
+
+.result-row.total {
+    border-bottom: none;
+    font-size: 1.25rem;
+    color: var(--green-dark);
+    padding-top: 18px;
+}
+
+.discount-badge {
+    color: var(--green-main);
+}
+
+/* Картки каталогу */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.card {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-tag {
+    align-self: flex-start;
+    background: #fef5e3;
+    color: #b57609;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: var(--green-dark);
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+.card-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--green-main);
+}
+
+/* Форма замовлення */
+.order-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.order-info h2 {
+    font-size: 1.9rem;
+    color: var(--green-dark);
+    margin-bottom: 15px;
+}
+
+.benefits {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.benefits li {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.order-form {
+    background: var(--bg-light);
+    padding: 30px;
+    border-radius: 14px;
+}
+
+.form-status {
+    margin-top: 15px;
+    padding: 14px;
+    background: #d9f2e4;
+    color: #114b2d;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 25px 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .nav { display: none; }
+    .hero h1 { font-size: 1.8rem; }
+    .calc-box, .cards-grid, .order-wrapper {
+        grid-template-columns: 1fr;
+    }
+}

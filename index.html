@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АгроПостач Плюс — B2B-постачання насіння, добрив та ЗЗР</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4332'/%3E%3Cpath d='M32 50V22' stroke='%23f59e0b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 38c-8 0-14-5-14-13 8 0 14 5 14 13zm0-10c8 0 14-5 14-13-8 0-14 5-14 13z' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%23fde047'/%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Шапка сайту -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">🌾 АгроПостач <span>Плюс</span></a>
+            <nav class="nav">
+                <a href="#calculator">Калькулятор</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#order">Заявка</a>
+            </nav>
+            <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank" class="btn btn-outline">
+                AI-консультант у Telegram
+            </a>
+        </div>
+    </header>
+
+    <!-- Головний екран -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="badge">B2B-поставки для фермерських господарств • Пн–Сб 08:00–19:00</div>
+            <h1>Насіння, мінеральні добрива та ЗЗР для високого врожаю</h1>
+            <p>Розрахуйте точну кількість посівних одиниць, тонн чи каністр на вашу площу за 30 секунд онлайн або отримайте консультацію від нашого AI-агронома в Telegram.</p>
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn btn-primary">Розрахувати вартість</a>
+                <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank" class="btn btn-gold">
+                    Написати AI-боту в Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Інтерактивний калькулятор -->
+    <section id="calculator" class="section">
+        <div class="container">
+            <h2 class="section-title">Онлайн-калькулятор замовлення</h2>
+            <p class="section-subtitle">Оберіть позицію та вкажіть площу поля — система автоматично порахує потрібну кількість та оптову знижку 5% від 100 000 грн</p>
+            
+            <div class="calc-box">
+                <div class="calc-inputs">
+                    <div class="form-group">
+                        <label for="product">Оберіть товар:</label>
+                        <select id="product">
+                            <option value="sunflower">Насіння соняшнику «ЛГ 5580» — 4 800 грн/п.о.</option>
+                            <option value="corn">Насіння кукурудзи «ДКС 3939» — 5 200 грн/п.о.</option>
+                            <option value="saltpeter">Аміачна селітра (N 34,4%) — 18 500 грн/т</option>
+                            <option value="herbicide">Гербіцид «Гліфовіт Екстра» (20 л) — 3 400 грн/кан.</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Площа обробки (га):</label>
+                        <input type="number" id="area" value="50" min="1" max="50000">
+                    </div>
+                    <div class="form-group" id="rate-group">
+                        <label for="rate" id="rate-label">Норма внесення:</label>
+                        <input type="number" id="rate" value="150" min="1" max="1000" step="0.5">
+                        <small id="rate-hint" style="color: #5a6b61; display: block; margin-top: 4px;"></small>
+                    </div>
+                </div>
+
+                <div class="calc-result">
+                    <div class="result-row">
+                        <span>Потрібна кількість:</span>
+                        <strong id="total-qty">23 п.о.</strong>
+                    </div>
+                    <div class="result-row">
+                        <span>Оптова знижка (від 100 000 грн — 5%):</span>
+                        <strong id="discount-text" class="discount-badge">Від 100 000 грн</strong>
+                    </div>
+                    <div class="result-row total">
+                        <span>Орієнтовна вартість:</span>
+                        <strong id="total-price">104 880 грн</strong>
+                    </div>
+                    <a href="#order" id="fill-order-btn" class="btn btn-primary btn-full">Оформити заявку на цей розрахунок</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Актуальний прайс-лист у наявності</h2>
+            <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <div class="card">
+                    <div class="card-tag">Насіння • 1 п.о. на 2,2 га</div>
+                    <h3>Соняшник «ЛГ 5580»</h3>
+                    <p>Стійкий до вовчка (раси A–G), потенціал урожайності до 42 ц/га. Фасування: 1 посівна одиниця (мішок на 2,2 га).</p>
+                    <div class="card-price">4 800 грн / п.о.</div>
+                </div>
+                <div class="card">
+                    <div class="card-tag">Насіння • 1 п.о. на 1,2 га</div>
+                    <h3>Кукурудза «ДКС 3939»</h3>
+                    <p>ФАО 320, швидка вологовіддача зерна під час дозрівання. Фасування: 1 посівна одиниця (мішок на 1,2 га).</p>
+                    <div class="card-price">5 200 грн / п.о.</div>
+                </div>
+                <div class="card">
+                    <div class="card-tag">Добрива • 150–200 кг/га</div>
+                    <h3>Аміачна селітра (N 34,4%)</h3>
+                    <p>Універсальне азотне живлення. Фасування: мішки по 50 кг або біг-беги по 500 кг.</p>
+                    <div class="card-price">18 500 грн / т</div>
+                </div>
+                <div class="card">
+                    <div class="card-tag">ЗЗР • 2–4 л/га</div>
+                    <h3>«Гліфовіт Екстра»</h3>
+                    <p>Гербіцид суцільної дії для ефективного очищення полів від бур'янів. Каністра 20 л.</p>
+                    <div class="card-price">3 400 грн / кан.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="order" class="section">
+        <div class="container">
+            <div class="order-wrapper">
+                <div class="order-info">
+                    <h2>Зафіксувати ціну та замовити доставку</h2>
+                    <p>Залиште контакти — менеджер виставить рахунок (з ПДВ для ТОВ/ФГ або на ФОП) і погодить логістику. Мінімальне замовлення — від 10 000 грн.</p>
+                    <ul class="benefits">
+                        <li>✔ Безкоштовна доставка Новою Поштою від 50 000 грн</li>
+                        <li>✔ Доставка власним транспортом у господарство від 5 тонн</li>
+                        <li>✔ Оплата з ПДВ, на рахунок ФОП або післяплата</li>
+                    </ul>
+                </div>
+                <form id="lead-form" class="order-form">
+                    <div class="form-group">
+                        <label for="client-name">Ваше ім'я або назва господарства:</label>
+                        <input type="text" id="client-name" placeholder="Наприклад: Олександр, ФГ Нива" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Номер телефону:</label>
+                        <input type="tel" id="client-phone" placeholder="+380 (__) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-comment">Деталі замовлення (товар, площа, область):</label>
+                        <textarea id="client-comment" rows="3" placeholder="Вкажіть товар та потрібний обсяг..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Відправити заявку</button>
+                    <div id="form-status" class="form-status hidden"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 «АгроПостач Плюс». Графік роботи: Пн–Сб з 08:00 до 19:00.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
