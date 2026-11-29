@@ -2,7 +2,7 @@
 
 Вебсайт для B2B-постачання насіння, мінеральних добрив та засобів захисту рослин, інтегрований у єдину екосистему з AI-консультантом у Telegram та CRM-системою на Django.
 
-🔗 **Жива версія сайту:** https://mamont6794.github.io/agro-landing/  
+🔗 **Жива версія сайту:** https://mykola-hurzhii.github.io/agro-landing/  
 🤖 **AI-консультант у Telegram:** [@ai_biz_consult_2026_bot](https://t.me/ai_biz_consult_2026_bot)
 
 ## Основний функціонал
