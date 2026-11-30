@@ -70,14 +70,21 @@ async function syncPricesFromCRM() {
             for (const key in PRODUCTS) {
                 if (apiItem.name.includes(PRODUCTS[key].matchKeyword)) {
                     const freshPrice = parseFloat(apiItem.price);
+                    const formattedPrice = Math.round(freshPrice).toLocaleString("uk-UA");
                     PRODUCTS[key].price = freshPrice;
 
-                    // Оновлюємо ціну і на візуальній картці прайсу на сторінці
-                    document.querySelectorAll(".product-card, .card").forEach((card) => {
+                    // 1. Оновлюємо текст у випадаючому списку калькулятора
+                    const optionEl = productSelect.querySelector(`option[value="${key}"]`);
+                    if (optionEl) {
+                        optionEl.textContent = `${PRODUCTS[key].name} — ${formattedPrice} грн/${PRODUCTS[key].unit}`;
+                    }
+
+                    // 2. Оновлюємо ціну на візуальній картці прайсу
+                    document.querySelectorAll(".card").forEach((card) => {
                         if (card.textContent.includes(PRODUCTS[key].matchKeyword)) {
-                            const priceEl = card.querySelector(".price, strong, b, h4");
-                            if (priceEl && priceEl.textContent.includes("грн")) {
-                                priceEl.textContent = `${freshPrice.toLocaleString("uk-UA")} грн / ${PRODUCTS[key].unit}`;
+                            const priceEl = card.querySelector(".card-price");
+                            if (priceEl) {
+                                priceEl.textContent = `${formattedPrice} грн / ${PRODUCTS[key].unit}`;
                             }
                         }
                     });
