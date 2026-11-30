@@ -1,9 +1,14 @@
-// Адреса бекенду Django CRM
-const DJANGO_API_URL = "https://mykolahurzhii.pythonanywhere.com/api/new-lead/";
+// Адреси бекенду Django CRM
+const API_BASE_URL = "https://mykolahurzhii.pythonanywhere.com/api";
+const DJANGO_API_URL = `${API_BASE_URL}/new-lead/`;
+const DJANGO_PRODUCTS_URL = `${API_BASE_URL}/products/`;
+const CRM_API_KEY = "agro-secret-key-2026";
 
+// Базовий (резервний) каталог, ціни якого оновлюються з бази Django CRM
 const PRODUCTS = {
     sunflower: {
         name: "Насіння соняшнику «ЛГ 5580»",
+        matchKeyword: "ЛГ 5580",
         price: 4800,
         unit: "п.о.",
         rateLabel: "Площа на 1 посівну одиницю (га):",
@@ -13,6 +18,7 @@ const PRODUCTS = {
     },
     corn: {
         name: "Насіння кукурудзи «ДКС 3939»",
+        matchKeyword: "ДКС 3939",
         price: 5200,
         unit: "п.о.",
         rateLabel: "Площа на 1 посівну одиницю (га):",
@@ -22,6 +28,7 @@ const PRODUCTS = {
     },
     saltpeter: {
         name: "Аміачна селітра (N 34,4%)",
+        matchKeyword: "Аміачна селітра",
         price: 18500,
         unit: "т",
         rateLabel: "Норма внесення (кг/га):",
@@ -31,6 +38,7 @@ const PRODUCTS = {
     },
     herbicide: {
         name: "Гербіцид «Гліфовіт Екстра» (кан. 20 л)",
+        matchKeyword: "Гліфовіт",
         price: 3400,
         unit: "кан.",
         rateLabel: "Норма витрати (л/га):",
@@ -50,6 +58,38 @@ const discountTextEl = document.getElementById("discount-text");
 const totalPriceEl = document.getElementById("total-price");
 const fillOrderBtn = document.getElementById("fill-order-btn");
 const commentInput = document.getElementById("client-comment");
+
+// Підтягуємо актуальні ціни з бази Django CRM при відкритті сайту
+async function syncPricesFromCRM() {
+    try {
+        const response = await fetch(DJANGO_PRODUCTS_URL);
+        if (!response.ok) return;
+
+        const apiProducts = await response.json();
+        apiProducts.forEach((apiItem) => {
+            for (const key in PRODUCTS) {
+                if (apiItem.name.includes(PRODUCTS[key].matchKeyword)) {
+                    const freshPrice = parseFloat(apiItem.price);
+                    PRODUCTS[key].price = freshPrice;
+
+                    // Оновлюємо ціну і на візуальній картці прайсу на сторінці
+                    document.querySelectorAll(".product-card, .card").forEach((card) => {
+                        if (card.textContent.includes(PRODUCTS[key].matchKeyword)) {
+                            const priceEl = card.querySelector(".price, strong, b, h4");
+                            if (priceEl && priceEl.textContent.includes("грн")) {
+                                priceEl.textContent = `${freshPrice.toLocaleString("uk-UA")} грн / ${PRODUCTS[key].unit}`;
+                            }
+                        }
+                    });
+                }
+            }
+        });
+
+        calculateOrder();
+    } catch (err) {
+        console.warn("Використовуються резервні ціни (сервер CRM недоступний):", err);
+    }
+}
 
 function onProductChange() {
     const item = PRODUCTS[productSelect.value];
@@ -103,7 +143,7 @@ fillOrderBtn.addEventListener("click", () => {
     commentInput.value = `Розрахунок: ${item.name}, площа ${areaInput.value} га, кількість ${totalQtyEl.textContent}, сума ${totalPriceEl.textContent}`;
 });
 
-// Відправка заявки в Django CRM (який сам сповіщає менеджера в Telegram)
+// Захищена відправка заявки в Django CRM із ключем X-API-Key
 const leadForm = document.getElementById("lead-form");
 const formStatus = document.getElementById("form-status");
 
@@ -118,9 +158,12 @@ leadForm.addEventListener("submit", async function (e) {
     const productForCrm = comment ? comment : item.name;
 
     try {
-        await fetch(DJANGO_API_URL, {
+        const response = await fetch(DJANGO_API_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "X-API-Key": CRM_API_KEY
+            },
             body: JSON.stringify({
                 client_name: name,
                 phone: phone,
@@ -128,8 +171,12 @@ leadForm.addEventListener("submit", async function (e) {
                 area_ha: areaValue
             })
         });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
     } catch (err) {
-        console.warn("Локальний сервер Django зараз не запущений:", err);
+        console.warn("Помилка відправки в Django CRM:", err);
     }
 
     formStatus.innerHTML = `✅ Дякуємо, <strong>${name}</strong>! Заявку прийнято та передано менеджеру. Також ви можете написати нашому <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank">AI-боту в Telegram</a>.`;
@@ -138,3 +185,4 @@ leadForm.addEventListener("submit", async function (e) {
 });
 
 onProductChange();
+syncPricesFromCRM();
