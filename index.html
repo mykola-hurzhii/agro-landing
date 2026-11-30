@@ -1,195 +1,162 @@
-// Адреси бекенду Django CRM
-const API_BASE_URL = "https://mykolahurzhii.pythonanywhere.com/api";
-const DJANGO_API_URL = `${API_BASE_URL}/new-lead/`;
-const DJANGO_PRODUCTS_URL = `${API_BASE_URL}/products/`;
-const CRM_API_KEY = "agro-secret-key-2026";
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АгроПостач Плюс — B2B-постачання насіння, добрив та ЗЗР</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4332'/%3E%3Cpath d='M32 50V22' stroke='%23f59e0b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 38c-8 0-14-5-14-13 8 0 14 5 14 13zm0-10c8 0 14-5 14-13-8 0-14 5-14 13z' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%23fde047'/%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Шапка сайту -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">🌾 АгроПостач <span>Плюс</span></a>
+            <nav class="nav">
+                <a href="#calculator">Калькулятор</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#order">Заявка</a>
+            </nav>
+            <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank" class="btn btn-outline">
+                AI-консультант у Telegram
+            </a>
+        </div>
+    </header>
 
-// Базовий (резервний) каталог, ціни якого оновлюються з бази Django CRM
-const PRODUCTS = {
-    sunflower: {
-        name: "Насіння соняшнику «ЛГ 5580»",
-        matchKeyword: "ЛГ 5580",
-        price: 4800,
-        unit: "п.о.",
-        rateLabel: "Площа на 1 посівну одиницю (га):",
-        defaultRate: 2.2,
-        hint: "1 посівна одиниця (мішок) вистачає на 2,2 га",
-        readonlyRate: true
-    },
-    corn: {
-        name: "Насіння кукурудзи «ДКС 3939»",
-        matchKeyword: "ДКС 3939",
-        price: 5200,
-        unit: "п.о.",
-        rateLabel: "Площа на 1 посівну одиницю (га):",
-        defaultRate: 1.2,
-        hint: "1 посівна одиниця (мішок) вистачає на 1,2 га",
-        readonlyRate: true
-    },
-    saltpeter: {
-        name: "Аміачна селітра (N 34,4%)",
-        matchKeyword: "Аміачна селітра",
-        price: 18500,
-        unit: "т",
-        rateLabel: "Норма внесення (кг/га):",
-        defaultRate: 150,
-        hint: "Рекомендована норма: 150–200 кг/га",
-        readonlyRate: false
-    },
-    herbicide: {
-        name: "Гербіцид «Гліфовіт Екстра» (кан. 20 л)",
-        matchKeyword: "Гліфовіт",
-        price: 3400,
-        unit: "кан.",
-        rateLabel: "Норма витрати (л/га):",
-        defaultRate: 3,
-        hint: "Рекомендована норма: 2–4 л/га (1 каністра = 20 л)",
-        readonlyRate: false
-    }
-};
+    <!-- Головний екран -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="badge">B2B-поставки для фермерських господарств • Пн–Сб 08:00–19:00</div>
+            <h1>Насіння, мінеральні добрива та ЗЗР для високого врожаю</h1>
+            <p>Розрахуйте точну кількість посівних одиниць, тонн чи каністр на вашу площу за 30 секунд онлайн або отримайте консультацію від нашого AI-агронома в Telegram.</p>
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn btn-primary">Розрахувати вартість</a>
+                <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank" class="btn btn-gold">
+                    Написати AI-боту в Telegram
+                </a>
+            </div>
+        </div>
+    </section>
 
-const productSelect = document.getElementById("product");
-const areaInput = document.getElementById("area");
-const rateInput = document.getElementById("rate");
-const rateLabel = document.getElementById("rate-label");
-const rateHint = document.getElementById("rate-hint");
-const totalQtyEl = document.getElementById("total-qty");
-const discountTextEl = document.getElementById("discount-text");
-const totalPriceEl = document.getElementById("total-price");
-const fillOrderBtn = document.getElementById("fill-order-btn");
-const commentInput = document.getElementById("client-comment");
+    <!-- Інтерактивний калькулятор -->
+    <section id="calculator" class="section">
+        <div class="container">
+            <h2 class="section-title">Онлайн-калькулятор замовлення</h2>
+            <p class="section-subtitle">Оберіть позицію та вкажіть площу поля — система автоматично порахує потрібну кількість та оптову знижку 5% від 100 000 грн</p>
+            
+            <div class="calc-box">
+                <div class="calc-inputs">
+                    <div class="form-group">
+                        <label for="product">Оберіть товар:</label>
+                        <select id="product">
+                            <option value="sunflower">Насіння соняшнику «ЛГ 5580» — 4 800 грн/п.о.</option>
+                            <option value="corn">Насіння кукурудзи «ДКС 3939» — 5 200 грн/п.о.</option>
+                            <option value="saltpeter">Аміачна селітра (N 34,4%) — 18 500 грн/т</option>
+                            <option value="herbicide">Гербіцид «Гліфовіт Екстра» (20 л) — 3 400 грн/кан.</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Площа обробки (га):</label>
+                        <input type="number" id="area" value="50" min="1" max="50000">
+                    </div>
+                    <div class="form-group" id="rate-group">
+                        <label for="rate" id="rate-label">Норма внесення:</label>
+                        <input type="number" id="rate" value="150" min="1" max="1000" step="0.5">
+                        <small id="rate-hint" style="color: #5a6b61; display: block; margin-top: 4px;"></small>
+                    </div>
+                </div>
 
-// Підтягуємо актуальні ціни з бази Django CRM при відкритті сайту
-async function syncPricesFromCRM() {
-    try {
-        const response = await fetch(DJANGO_PRODUCTS_URL);
-        if (!response.ok) return;
+                <div class="calc-result">
+                    <div class="result-row">
+                        <span>Потрібна кількість:</span>
+                        <strong id="total-qty">23 п.о.</strong>
+                    </div>
+                    <div class="result-row">
+                        <span>Оптова знижка (від 100 000 грн — 5%):</span>
+                        <strong id="discount-text" class="discount-badge">Від 100 000 грн</strong>
+                    </div>
+                    <div class="result-row total">
+                        <span>Орієнтовна вартість:</span>
+                        <strong id="total-price">104 880 грн</strong>
+                    </div>
+                    <a href="#order" id="fill-order-btn" class="btn btn-primary btn-full">Оформити заявку на цей розрахунок</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        const apiProducts = await response.json();
-        apiProducts.forEach((apiItem) => {
-            for (const key in PRODUCTS) {
-                if (apiItem.name.includes(PRODUCTS[key].matchKeyword)) {
-                    const freshPrice = parseFloat(apiItem.price);
-                    const formattedPrice = Math.round(freshPrice).toLocaleString("uk-UA");
-                    PRODUCTS[key].price = freshPrice;
+    <!-- Каталог -->
+    <section id="catalog" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Актуальний прайс-лист у наявності</h2>
+            <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <div class="card">
+                    <div class="card-tag">Насіння • 1 п.о. на 2,2 га</div>
+                    <h3>Соняшник «ЛГ 5580»</h3>
+                    <p>Стійкий до вовчка (раси A–G), потенціал урожайності до 42 ц/га. Фасування: 1 посівна одиниця (мішок на 2,2 га).</p>
+                    <div class="card-price">4 800 грн / п.о.</div>
+                </div>
+                <div class="card">
+                    <div class="card-tag">Насіння • 1 п.о. на 1,2 га</div>
+                    <h3>Кукурудза «ДКС 3939»</h3>
+                    <p>ФАО 320, швидка вологовіддача зерна під час дозрівання. Фасування: 1 посівна одиниця (мішок на 1,2 га).</p>
+                    <div class="card-price">5 200 грн / п.о.</div>
+                </div>
+                <div class="card">
+                    <div class="card-tag">Добрива • 150–200 кг/га</div>
+                    <h3>Аміачна селітра (N 34,4%)</h3>
+                    <p>Універсальне азотне живлення. Фасування: мішки по 50 кг або біг-беги по 500 кг.</p>
+                    <div class="card-price">18 500 грн / т</div>
+                </div>
+                <div class="card">
+                    <div class="card-tag">ЗЗР • 2–4 л/га</div>
+                    <h3>«Гліфовіт Екстра»</h3>
+                    <p>Гербіцид суцільної дії для ефективного очищення полів від бур'янів. Каністра 20 л.</p>
+                    <div class="card-price">3 400 грн / кан.</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    // 1. Оновлюємо текст у випадаючому списку калькулятора (<select>)
-                    const optionEl = productSelect.querySelector(`option[value="${key}"]`);
-                    if (optionEl) {
-                        optionEl.textContent = `${PRODUCTS[key].name} — ${formattedPrice} грн/${PRODUCTS[key].unit}`;
-                    }
+    <!-- Форма заявки -->
+    <section id="order" class="section">
+        <div class="container">
+            <div class="order-wrapper">
+                <div class="order-info">
+                    <h2>Зафіксувати ціну та замовити доставку</h2>
+                    <p>Залиште контакти — менеджер виставить рахунок (з ПДВ для ТОВ/ФГ або на ФОП) і погодить логістику. Мінімальне замовлення — від 10 000 грн.</p>
+                    <ul class="benefits">
+                        <li>✔ Безкоштовна доставка Новою Поштою від 50 000 грн</li>
+                        <li>✔ Доставка власним транспортом у господарство від 5 тонн</li>
+                        <li>✔ Оплата з ПДВ, на рахунок ФОП або післяплата</li>
+                    </ul>
+                </div>
+                <form id="lead-form" class="order-form">
+                    <div class="form-group">
+                        <label for="client-name">Ваше ім'я або назва господарства:</label>
+                        <input type="text" id="client-name" placeholder="Наприклад: Олександр, ФГ Нива" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Номер телефону:</label>
+                        <input type="tel" id="client-phone" placeholder="+380 (__) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-comment">Деталі замовлення (товар, площа, область):</label>
+                        <textarea id="client-comment" rows="3" placeholder="Вкажіть товар та потрібний обсяг..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Відправити заявку</button>
+                    <div id="form-status" class="form-status hidden"></div>
+                </form>
+            </div>
+        </div>
+    </section>
 
-                    // 2. Оновлюємо ціну на візуальній картці прайсу (.card-price)
-                    document.querySelectorAll(".card").forEach((card) => {
-                        if (card.textContent.includes(PRODUCTS[key].matchKeyword)) {
-                            const priceEl = card.querySelector(".card-price");
-                            if (priceEl) {
-                                priceEl.textContent = `${formattedPrice} грн / ${PRODUCTS[key].unit}`;
-                            }
-                        }
-                    });
-                }
-            }
-        });
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 «АгроПостач Плюс». Графік роботи: Пн–Сб з 08:00 до 19:00.</p>
+        </div>
+    </footer>
 
-        calculateOrder();
-    } catch (err) {
-        console.warn("Використовуються резервні ціни (сервер CRM недоступний):", err);
-    }
-}
-
-function onProductChange() {
-    const item = PRODUCTS[productSelect.value];
-    rateLabel.textContent = item.rateLabel;
-    rateInput.value = item.defaultRate;
-    rateInput.readOnly = item.readonlyRate;
-    rateHint.textContent = item.hint;
-    calculateOrder();
-}
-
-function calculateOrder() {
-    const key = productSelect.value;
-    const item = PRODUCTS[key];
-    const area = parseFloat(areaInput.value) || 0;
-    const rate = parseFloat(rateInput.value) || 0;
-
-    let qty = 0;
-    let qtyText = "";
-
-    if (key === "sunflower" || key === "corn") {
-        qty = area > 0 ? Math.ceil(area / rate) : 0;
-        qtyText = `${qty} ${item.unit}`;
-    } else if (key === "saltpeter") {
-        qty = (area * rate) / 1000;
-        qtyText = `${qty.toFixed(2)} ${item.unit}`;
-    } else if (key === "herbicide") {
-        const liters = area * rate;
-        qty = liters > 0 ? Math.ceil(liters / 20) : 0;
-        qtyText = `${qty} ${item.unit} (${liters.toFixed(0)} л)`;
-    }
-
-    let totalSum = qty * item.price;
-
-    if (totalSum >= 100000) {
-        totalSum = totalSum * 0.95;
-        discountTextEl.textContent = "5% (активовано)";
-    } else {
-        discountTextEl.textContent = "Від 100 000 грн";
-    }
-
-    totalQtyEl.textContent = qtyText;
-    totalPriceEl.textContent = Math.round(totalSum).toLocaleString("uk-UA") + " грн";
-}
-
-productSelect.addEventListener("change", onProductChange);
-areaInput.addEventListener("input", calculateOrder);
-rateInput.addEventListener("input", calculateOrder);
-
-fillOrderBtn.addEventListener("click", () => {
-    const item = PRODUCTS[productSelect.value];
-    commentInput.value = `Розрахунок: ${item.name}, площа ${areaInput.value} га, кількість ${totalQtyEl.textContent}, сума ${totalPriceEl.textContent}`;
-});
-
-// Захищена відправка заявки в Django CRM із ключем X-API-Key
-const leadForm = document.getElementById("lead-form");
-const formStatus = document.getElementById("form-status");
-
-leadForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("client-name").value;
-    const phone = document.getElementById("client-phone").value;
-    const comment = commentInput.value.trim();
-    const item = PRODUCTS[productSelect.value];
-    const areaValue = parseInt(areaInput.value) || 0;
-    const productForCrm = comment ? comment : item.name;
-
-    try {
-        const response = await fetch(DJANGO_API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-API-Key": CRM_API_KEY
-            },
-            body: JSON.stringify({
-                client_name: name,
-                phone: phone,
-                product: productForCrm,
-                area_ha: areaValue
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-    } catch (err) {
-        console.warn("Помилка відправки в Django CRM:", err);
-    }
-
-    formStatus.innerHTML = `✅ Дякуємо, <strong>${name}</strong>! Заявку прийнято та передано менеджеру. Також ви можете написати нашому <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank">AI-боту в Telegram</a>.`;
-    formStatus.classList.remove("hidden");
-    leadForm.reset();
-});
-
-onProductChange();
-syncPricesFromCRM();
+    <script src="script.js"></script>
+</body>
+</html>
