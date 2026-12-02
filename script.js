@@ -7,8 +7,8 @@ const CRM_API_KEY = "agro-secret-key-2026";
 // Базовий (резервний) каталог, ціни якого оновлюються з бази Django CRM
 const PRODUCTS = {
     sunflower: {
-        name: "Насіння соняшнику «ЛГ 5580»",
-        matchKeyword: "ЛГ 5580",
+        name: "Насіння соняшнику «LG 59580»",
+        matchKeyword: "LG 59580",
         price: 4800,
         unit: "п.о.",
         rateLabel: "Площа на 1 посівну одиницю (га):",
@@ -29,7 +29,7 @@ const PRODUCTS = {
     saltpeter: {
         name: "Аміачна селітра (N 34,4%)",
         matchKeyword: "Аміачна селітра",
-        price: 18500,
+        price: 19000,
         unit: "т",
         rateLabel: "Норма внесення (кг/га):",
         defaultRate: 150,
@@ -68,7 +68,7 @@ async function syncPricesFromCRM() {
         const apiProducts = await response.json();
         apiProducts.forEach((apiItem) => {
             for (const key in PRODUCTS) {
-                if (apiItem.name.includes(PRODUCTS[key].matchKeyword)) {
+                if (apiItem.name.toLowerCase().includes(PRODUCTS[key].matchKeyword.toLowerCase())) {
                     const freshPrice = parseFloat(apiItem.price);
                     const formattedPrice = Math.round(freshPrice).toLocaleString("uk-UA");
                     PRODUCTS[key].price = freshPrice;
@@ -81,7 +81,7 @@ async function syncPricesFromCRM() {
 
                     // 2. Оновлюємо ціну на візуальній картці прайсу
                     document.querySelectorAll(".card").forEach((card) => {
-                        if (card.textContent.includes(PRODUCTS[key].matchKeyword)) {
+                        if (card.textContent.toLowerCase().includes(PRODUCTS[key].matchKeyword.toLowerCase())) {
                             const priceEl = card.querySelector(".card-price");
                             if (priceEl) {
                                 priceEl.textContent = `${formattedPrice} грн / ${PRODUCTS[key].unit}`;
