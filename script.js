@@ -2,7 +2,6 @@
 const API_BASE_URL = "https://mykolahurzhii.pythonanywhere.com/api";
 const DJANGO_API_URL = `${API_BASE_URL}/new-lead/`;
 const DJANGO_PRODUCTS_URL = `${API_BASE_URL}/products/`;
-const CRM_API_KEY = "agro-secret-key-2026";
 
 // Базовий (резервний) каталог, ціни якого оновлюються з бази Django CRM
 const PRODUCTS = {
@@ -150,13 +149,14 @@ fillOrderBtn.addEventListener("click", () => {
     commentInput.value = `Розрахунок: ${item.name}, площа ${areaInput.value} га, кількість ${totalQtyEl.textContent}, сума ${totalPriceEl.textContent}`;
 });
 
-// Захищена відправка заявки в Django CRM із ключем X-API-Key
+// Відправка заявки в Django CRM з перевіркою статусу відповіді
 const leadForm = document.getElementById("lead-form");
 const formStatus = document.getElementById("form-status");
 
 leadForm.addEventListener("submit", async function (e) {
     e.preventDefault();
 
+    const submitBtn = leadForm.querySelector('button[type="submit"]');
     const name = document.getElementById("client-name").value;
     const phone = document.getElementById("client-phone").value;
     const comment = commentInput.value.trim();
@@ -164,12 +164,14 @@ leadForm.addEventListener("submit", async function (e) {
     const areaValue = parseInt(areaInput.value) || 0;
     const productForCrm = comment ? comment : item.name;
 
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Відправка...";
+
     try {
         const response = await fetch(DJANGO_API_URL, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
-                "X-API-Key": CRM_API_KEY
+                "Content-Type": "application/json"
             },
             body: JSON.stringify({
                 client_name: name,
@@ -182,13 +184,22 @@ leadForm.addEventListener("submit", async function (e) {
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
-    } catch (err) {
-        console.warn("Помилка відправки в Django CRM:", err);
-    }
 
-    formStatus.innerHTML = `✅ Дякуємо, <strong>${name}</strong>! Заявку прийнято та передано менеджеру. Також ви можете написати нашому <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank">AI-боту в Telegram</a>.`;
-    formStatus.classList.remove("hidden");
-    leadForm.reset();
+        formStatus.style.backgroundColor = "";
+        formStatus.style.color = "";
+        formStatus.innerHTML = `✅ Дякуємо, <strong>${name}</strong>! Заявку прийнято та передано менеджеру. Також ви можете написати нашому <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank">AI-боту в Telegram</a>.`;
+        formStatus.classList.remove("hidden");
+        leadForm.reset();
+    } catch (err) {
+        console.error("Помилка відправки в Django CRM:", err);
+        formStatus.style.backgroundColor = "#fee2e2";
+        formStatus.style.color = "#991b1b";
+        formStatus.innerHTML = `⚠️ Не вдалося відправити заявку автоматично. Будь ласка, напишіть напряму нашому <a href="https://t.me/ai_biz_consult_2026_bot" target="_blank">AI-боту в Telegram</a>.`;
+        formStatus.classList.remove("hidden");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Відправити заявку";
+    }
 });
 
 onProductChange();
