@@ -4,7 +4,7 @@
 
 - 🌐 **Жива версія сайту:** https://mykola-hurzhii.github.io/agro-landing/
 - 🤖 **AI-консультант у Telegram:** [@ai_biz_consult_2026_bot](https://t.me/ai_biz_consult_2026_bot)
-- 🗄 **Адмін-панель CRM:** https://mykolahurzhii.pythonanywhere.com/admin/leads/lead/
+- 🗄 Адмін-панель CRM: https://mykolahurzhii.pythonanywhere.com/admin/leads/lead/ (демо-доступ Read-Only — логін: recruiter, пароль: DemoUser2026)
 
 ## Основний функціонал
 
